@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>POTUDO FF — Central oficial de vendas</title>
+  <meta name="description" content="Central oficial de vendas da POTUDO FF. Escolha comprar pelo Discord, WhatsApp ou pelo próprio site." />
+
+  <meta property="og:title" content="POTUDO FF — Central oficial de vendas" />
+  <meta property="og:description" content="Escolha onde prefere realizar sua compra." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://potudoff.com.br/" />
+  <link rel="canonical" href="https://potudoff.com.br/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/webp" href="./assets/logo-potudo.webp?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=2.9.2" />
+</head>
+<body>
+  <!-- Fundo preto com profundidade: luz difusa, formas 3D em vermelho escuro, onda e partículas -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-light bg-light--top"></div>
+    <div class="bg-light bg-light--bottom"></div>
+
+    <!-- Formas geométricas 3D em vermelho escuro -->
+    <div class="bg-geo bg-geo--hex"></div>
+    <div class="bg-geo bg-geo--diamond"></div>
+    <div class="bg-geo bg-geo--prism"></div>
+
+    <!-- Onda abstrata suave -->
+    <svg class="bg-wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path d="M0,192 C240,120 480,260 720,188 C960,116 1200,240 1440,168 L1440,320 L0,320 Z" />
+    </svg>
+
+    <canvas id="bg-particles"></canvas>
+  </div>
+
+  <!-- Coluna central estilo link na bio -->
+  <main class="shell" id="app-shell">
+    <!-- ================================================================
+         TELA 1: PÁGINA INICIAL
+         ================================================================ -->
+    <section id="view-home" class="screen screen--active" aria-labelledby="brand-name">
+      <header class="hero">
+        <div class="hero__logo-ring">
+          <img
+            id="brand-logo"
+            src="./assets/logo-potudo.webp?v=2"
+            alt="Logo POTUDO FF"
+            class="hero__logo"
+            width="76"
+            height="76"
+            decoding="async"
+          />
+        </div>
+
+        <h1 id="brand-name" class="hero__title">POTUDO FF</h1>
+        <p id="brand-subtitle" class="hero__subtitle">Central oficial de vendas</p>
+        <div class="hero__socials" id="hero-socials" aria-label="Redes sociais"></div>
+        <p id="brand-prompt" class="hero__prompt">Escolha onde prefere realizar sua compra</p>
+      </header>
+
+      <nav class="channel-stack" id="channel-stack" aria-label="Canais de compra">
+        <!-- Botões renderizados a partir do site.config.js -->
+      </nav>
+    </section>
+
+    <!-- ================================================================
+         TELA 2: LOJA INTEGRADA (MESMA URL, SEM RECARREGAR)
+         ================================================================ -->
+    <section id="view-store" class="screen screen--hidden" aria-labelledby="store-heading" hidden>
+      <div class="screen-bar">
+        <button type="button" id="btn-store-back" class="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span>Voltar</span>
+        </button>
+        <h2 id="store-heading" class="screen-bar__title">Loja POTUDO FF</h2>
+      </div>
+
+      <div id="products-stack" class="products-stack" role="list">
+        <!-- Produtos e player inline renderizados na ordem do site.config.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================================================================
+       TELA 4: CHECKOUT INCORPORADO DENTRO DA POTUDO FF (MESMA ABA E URL)
+       ================================================================== -->
+  <section id="view-checkout" class="checkout-stage" aria-labelledby="checkout-heading" hidden>
+    <div class="checkout-topbar">
+      <button type="button" id="btn-checkout-back" class="back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+        <span>Voltar à loja</span>
+      </button>
+      <h2 id="checkout-heading" class="checkout-topbar__title">Checkout</h2>
+    </div>
+
+    <div id="checkout-body" class="checkout-body">
+      <div id="checkout-loading" class="checkout-loading" aria-live="polite">
+        <span class="checkout-spinner" aria-hidden="true"></span>
+        <span>Carregando checkout...</span>
+      </div>
+      <div id="checkout-frame-wrap" class="checkout-frame-wrap"></div>
+      <div id="checkout-fallback" class="checkout-fallback" hidden>
+        <p class="checkout-fallback__title">Não foi possível incorporar o checkout nesta tela</p>
+        <p class="checkout-fallback__desc">
+          O provedor de pagamento impediu o carregamento incorporado neste navegador. Nenhuma aba externa foi aberta automaticamente.
+        </p>
+        <button type="button" id="btn-checkout-fallback-back" class="btn-checkout">Voltar à loja</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================
+       JANELA DE SELEÇÃO DE SISTEMA (ANDROID / IOS)
+       ================================================================== -->
+  <div id="os-modal" class="os-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="os-modal-question">
+    <div class="os-dialog">
+      <button type="button" id="os-modal-close" class="os-dialog__close" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <p id="os-modal-product" class="os-dialog__product"></p>
+      <h3 id="os-modal-question" class="os-dialog__question">Qual é o sistema do seu celular?</h3>
+
+      <div class="os-options">
+        <button type="button" id="btn-os-android" class="os-btn" data-os="android">
+          <span class="os-btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+              <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+            </svg>
+          </span>
+          <span class="os-btn__label">Android</span>
+        </button>
+
+        <button type="button" id="btn-os-ios" class="os-btn" data-os="ios">
+          <span class="os-btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.68-.83 1.14-1.98 1.01-3.13-.98.04-2.17.65-2.87 1.48-.62.72-1.17 1.89-1.02 3.01 1.1.08 2.2-.53 2.88-1.36z"/>
+            </svg>
+          </span>
+          <span class="os-btn__label">iOS</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./site.config.js?v=2.9.2"></script>
+  <script src="./tracking.js?v=2.9.2"></script>
+  <script src="./app.js?v=2.9.2"></script>
+</body>
+</html>
